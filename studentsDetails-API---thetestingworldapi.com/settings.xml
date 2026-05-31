@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:interface xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:con="http://eviware.com/soapui/config" xsi:type="con:RestService" id="56bb0451-9805-4b52-bc3f-bc0880878d64" lastUpdated="2026-05-30T18:22:16.859+05:30" name="studentsDetails API - thetestingworldapi.com" type="rest_ex" wadlVersion="https://swagger.io/openapiv3/specification" definitionUrl="file:/C:/Users/HP/Desktop/ReadyAPI/studentsDetails-api.json">
+  <con:description>studentsDetails section APIs from https://thetestingworldapi.com</con:description>
+  <con:settings id="9256e260-f492-40fa-a4e6-062f54c7a206">
+    <con:setting id="56bb0451-9805-4b52-bc3f-bc0880878d64fileName">studentsDetails-API---thetestingworldapi.com</con:setting>
+  </con:settings>
+  <con:definitionCache type="TEXT" rootPart="file:/C:/Users/HP/Desktop/ReadyAPI/studentsDetails-api.json">
+    <con:part>
+      <con:url>file:/C:/Users/HP/Desktop/ReadyAPI/studentsDetails-api.json</con:url>
+      <con:content>{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "studentsDetails API - thetestingworldapi.com",
+    "description": "studentsDetails section APIs from https://thetestingworldapi.com",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://thetestingworldapi.com",
+      "description": "Production Server"
+    }
+  ],
+  "paths": {
+    "/api/studentsDetails": {
+      "get": {
+        "summary": "Get all Students Details",
+        "operationId": "GET-api-studentsDetails",
+        "tags": ["studentsDetails"],
+        "responses": {
+          "200": {
+            "description": "List of all student details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/studentsDetail"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a new Student Detail",
+        "operationId": "POST-api-studentsDetails",
+        "tags": ["studentsDetails"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/studentsDetail"
+              },
+              "example": {
+                "id": 1,
+                "first_name": "John",
+                "middle_name": "A",
+                "last_name": "Doe",
+                "date_of_birth": "01/01/2000"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Student detail created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/studentsDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/studentsDetails/{id}": {
+      "get": {
+        "summary": "Get Student Detail by ID",
+        "operationId": "GET-api-studentsDetails-id",
+        "tags": ["studentsDetails"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Student Detail ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Student detail record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/studentsDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Student detail not found"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update Student Detail by ID",
+        "operationId": "PUT-api-studentsDetails-id",
+        "tags": ["studentsDetails"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Student Detail ID to update"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/studentsDetail"
+              },
+              "example": {
+                "id": 1,
+                "first_name": "John",
+                "middle_name": "A",
+                "last_name": "Doe",
+                "date_of_birth": "01/01/2000"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Student detail updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Student detail not found"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Student Detail by ID",
+        "operationId": "DELETE-api-studentsDetails-id",
+        "tags": ["studentsDetails"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Student Detail ID to delete"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Student detail deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Student detail not found"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "studentsDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "first_name": {
+            "type": "string",
+            "example": "John"
+          },
+          "middle_name": {
+            "type": "string",
+            "example": "A"
+          },
+          "last_name": {
+            "type": "string",
+            "example": "Doe"
+          },
+          "date_of_birth": {
+            "type": "string",
+            "example": "01/01/2000"
+          }
+        }
+      }
+    }
+  }
+}
+</con:content>
+      <con:type>https://swagger.io/openapiv3/specification</con:type>
+    </con:part>
+  </con:definitionCache>
+  <con:endpoints>
+      
+    </con:endpoints>
+  <con:environmentSpec>
+    <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+      <con:authProfile>Inherit From Parent</con:authProfile>
+    </con:entry>
+    <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+      <con:authProfile>Inherit From Parent</con:authProfile>
+    </con:entry>
+  </con:environmentSpec>
+</con:interface>

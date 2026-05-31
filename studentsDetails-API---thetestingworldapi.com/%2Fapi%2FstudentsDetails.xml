@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:resource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:con="http://eviware.com/soapui/config" name="/api/studentsDetails" path="/api/studentsDetails" id="4362a7cf-12a6-474e-80ca-9dceba0f4eab">
+  <con:settings>
+    <con:setting id="4362a7cf-12a6-474e-80ca-9dceba0f4eabfileName">%2Fapi%2FstudentsDetails</con:setting>
+  </con:settings>
+  <con:parameters/>
+  <con:method name="GET-api-studentsDetails" id="f09b752c-c957-4292-bc7e-ba2a5aa89498" method="GET">
+    <con:description>Get all Students Details</con:description>
+    <con:settings/>
+    <con:parameters/>
+    <con:representation type="RESPONSE">
+      <con:mediaType>application/json</con:mediaType>
+      <con:status>200</con:status>
+      <con:params/>
+      <con:description>List of all student details</con:description>
+      <con:sampleContent>[ {
+  "id" : 1,
+  "first_name" : "John",
+  "middle_name" : "A",
+  "last_name" : "Doe",
+  "date_of_birth" : "01/01/2000"
+} ]</con:sampleContent>
+    </con:representation>
+    <con:request name="Request 1" id="2d2ecb4a-d674-430d-9b03-4d6b6496b569" mediaType="application/json">
+      <con:settings/>
+      <con:endpoint>https://thetestingworldapi.com</con:endpoint>
+      <con:request/>
+      <con:credentials>
+        <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+        <con:authType>No Authorization</con:authType>
+      </con:credentials>
+      <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+      <con:parameters/>
+      <con:environmentSpec>
+        <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+          <con:authProfile>Inherit From Parent</con:authProfile>
+        </con:entry>
+        <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+          <con:authProfile>Inherit From Parent</con:authProfile>
+        </con:entry>
+      </con:environmentSpec>
+    </con:request>
+    <con:environmentSpec>
+      <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+        <con:authProfile>Inherit From Parent</con:authProfile>
+      </con:entry>
+      <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+        <con:authProfile>Inherit From Parent</con:authProfile>
+      </con:entry>
+    </con:environmentSpec>
+  </con:method>
+  <con:method name="POST-api-studentsDetails" id="96d0861e-305f-4fd4-b938-800d6002bc0b" method="POST">
+    <con:description>Create a new Student Detail</con:description>
+    <con:settings/>
+    <con:parameters/>
+    <con:representation type="RESPONSE">
+      <con:mediaType>application/json</con:mediaType>
+      <con:status>200</con:status>
+      <con:params/>
+      <con:description>Student detail created successfully</con:description>
+      <con:sampleContent>{
+  "id" : 1,
+  "first_name" : "John",
+  "middle_name" : "A",
+  "last_name" : "Doe",
+  "date_of_birth" : "01/01/2000"
+}</con:sampleContent>
+    </con:representation>
+    <con:representation type="REQUEST">
+      <con:mediaType>application/json</con:mediaType>
+      <con:params/>
+      <con:sampleContent>{
+  "id" : 1,
+  "first_name" : "John",
+  "middle_name" : "A",
+  "last_name" : "Doe",
+  "date_of_birth" : "01/01/2000"
+}</con:sampleContent>
+    </con:representation>
+    <con:request name="Request 1" id="df5b6417-323f-402e-adbf-f4b2f8160289" mediaType="application/json" postQueryString="false">
+      <con:settings>
+        <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+      </con:settings>
+      <con:endpoint>https://thetestingworldapi.com</con:endpoint>
+      <con:request>{\r
+  "first_name" : "John",\r
+  "middle_name" : "A",\r
+  "last_name" : "d",\r
+  "date_of_birth" : "01/01/2000"\r
+}</con:request>
+      <con:originalUri>https://thetestingworldapi.com/api/studentsDetails</con:originalUri>
+      <con:credentials>
+        <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+        <con:authType>No Authorization</con:authType>
+      </con:credentials>
+      <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+      <con:parameters/>
+      <con:environmentSpec>
+        <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+          <con:authProfile>Inherit From Parent</con:authProfile>
+        </con:entry>
+        <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+          <con:authProfile>Inherit From Parent</con:authProfile>
+        </con:entry>
+      </con:environmentSpec>
+    </con:request>
+    <con:environmentSpec>
+      <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+        <con:authProfile>Inherit From Parent</con:authProfile>
+      </con:entry>
+      <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+        <con:authProfile>Inherit From Parent</con:authProfile>
+      </con:entry>
+    </con:environmentSpec>
+  </con:method>
+  <con:environmentSpec>
+    <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+      <con:authProfile>Inherit From Parent</con:authProfile>
+    </con:entry>
+    <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+      <con:authProfile>Inherit From Parent</con:authProfile>
+    </con:entry>
+  </con:environmentSpec>
+</con:resource>

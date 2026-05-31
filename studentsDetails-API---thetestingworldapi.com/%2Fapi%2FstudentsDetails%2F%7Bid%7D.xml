@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:resource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:con="http://eviware.com/soapui/config" name="/api/studentsDetails/{id}" path="/api/studentsDetails/{id}" id="29644fce-1960-4a73-8b0d-1cbb72546e18">
+  <con:settings>
+    <con:setting id="29644fce-1960-4a73-8b0d-1cbb72546e18fileName">%2Fapi%2FstudentsDetails%2F%7Bid%7D</con:setting>
+  </con:settings>
+  <con:parameters>
+    <con:parameter>
+      <con:name>id</con:name>
+      <con:style>TEMPLATE</con:style>
+    </con:parameter>
+  </con:parameters>
+  <con:method name="GET-api-studentsDetails-id" id="a0ccae3a-b650-4039-8b82-993d586be10e" method="GET">
+    <con:description>Get Student Detail by ID</con:description>
+    <con:settings/>
+    <con:parameters>
+      <con:parameter required="true">
+        <con:name>id</con:name>
+        <con:style>TEMPLATE</con:style>
+        <con:description>Student Detail ID</con:description>
+      </con:parameter>
+    </con:parameters>
+    <con:representation type="RESPONSE">
+      <con:mediaType>application/json</con:mediaType>
+      <con:status>200</con:status>
+      <con:params/>
+      <con:description>Student detail record</con:description>
+      <con:sampleContent>{
+  "id" : 1,
+  "first_name" : "John",
+  "middle_name" : "A",
+  "last_name" : "Doe",
+  "date_of_birth" : "01/01/2000"
+}</con:sampleContent>
+    </con:representation>
+    <con:representation type="RESPONSE">
+      <con:status>404</con:status>
+      <con:params/>
+      <con:description>Student detail not found</con:description>
+    </con:representation>
+    <con:request name="Request 1" id="525b9bd2-6aa3-4741-9040-5ee08cd8621d" mediaType="application/json">
+      <con:settings>
+        <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+      </con:settings>
+      <con:endpoint>https://thetestingworldapi.com</con:endpoint>
+      <con:request/>
+      <con:originalUri>https://thetestingworldapi.com/api/studentsDetails/10888040</con:originalUri>
+      <con:credentials>
+        <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+        <con:authType>No Authorization</con:authType>
+      </con:credentials>
+      <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+      <con:parameters>
+        <con:entry key="id" value="10888040"/>
+      </con:parameters>
+      <con:environmentSpec>
+        <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+          <con:authProfile>Inherit From Parent</con:authProfile>
+        </con:entry>
+        <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+          <con:authProfile>Inherit From Parent</con:authProfile>
+        </con:entry>
+      </con:environmentSpec>
+    </con:request>
+    <con:environmentSpec>
+      <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+        <con:authProfile>Inherit From Parent</con:authProfile>
+      </con:entry>
+      <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+        <con:authProfile>Inherit From Parent</con:authProfile>
+      </con:entry>
+    </con:environmentSpec>
+  </con:method>
+  <con:method name="DELETE-api-studentsDetails-id" id="d90c3271-dd0c-4d58-94a3-c648e60b5b20" method="DELETE">
+    <con:description>Delete Student Detail by ID</con:description>
+    <con:settings/>
+    <con:parameters>
+      <con:parameter required="true">
+        <con:name>id</con:name>
+        <con:style>TEMPLATE</con:style>
+        <con:description>Student Detail ID to delete</con:description>
+      </con:parameter>
+    </con:parameters>
+    <con:representation type="RESPONSE">
+      <con:mediaType>application/json</con:mediaType>
+      <con:status>200</con:status>
+      <con:params/>
+      <con:description>Student detail deleted successfully</con:description>
+    </con:representation>
+    <con:representation type="RESPONSE">
+      <con:status>404</con:status>
+      <con:params/>
+      <con:description>Student detail not found</con:description>
+    </con:representation>
+    <con:request name="Request 1" id="160a98f4-d584-4427-af5a-84ed40faceb0" mediaType="application/json">
+      <con:settings/>
+      <con:endpoint>https://thetestingworldapi.com</con:endpoint>
+      <con:request/>
+      <con:credentials>
+        <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+        <con:authType>No Authorization</con:authType>
+      </con:credentials>
+      <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+      <con:parameters/>
+      <con:environmentSpec>
+        <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+          <con:authProfile>Inherit From Parent</con:authProfile>
+        </con:entry>
+        <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+          <con:authProfile>Inherit From Parent</con:authProfile>
+        </con:entry>
+      </con:environmentSpec>
+    </con:request>
+    <con:environmentSpec>
+      <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+        <con:authProfile>Inherit From Parent</con:authProfile>
+      </con:entry>
+      <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+        <con:authProfile>Inherit From Parent</con:authProfile>
+      </con:entry>
+    </con:environmentSpec>
+  </con:method>
+  <con:method name="PUT-api-studentsDetails-id" id="87cf122b-0e61-41fd-a130-1007514798d6" method="PUT">
+    <con:description>Update Student Detail by ID</con:description>
+    <con:settings/>
+    <con:parameters>
+      <con:parameter required="true">
+        <con:name>id</con:name>
+        <con:style>TEMPLATE</con:style>
+        <con:description>Student Detail ID to update</con:description>
+      </con:parameter>
+    </con:parameters>
+    <con:representation type="RESPONSE">
+      <con:mediaType>application/json</con:mediaType>
+      <con:status>200</con:status>
+      <con:params/>
+      <con:description>Student detail updated successfully</con:description>
+    </con:representation>
+    <con:representation type="RESPONSE">
+      <con:status>404</con:status>
+      <con:params/>
+      <con:description>Student detail not found</con:description>
+    </con:representation>
+    <con:representation type="REQUEST">
+      <con:mediaType>application/json</con:mediaType>
+      <con:params/>
+      <con:sampleContent>{
+  "id" : 1,
+  "first_name" : "John",
+  "middle_name" : "A",
+  "last_name" : "Doe",
+  "date_of_birth" : "01/01/2000"
+}</con:sampleContent>
+    </con:representation>
+    <con:request name="Request 1" id="e7225338-8323-4400-862f-e83051e492dc" mediaType="application/json" postQueryString="false">
+      <con:settings>
+        <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+      </con:settings>
+      <con:endpoint>https://thetestingworldapi.com</con:endpoint>
+      <con:request>{\r
+  "id" : 10888040,\r
+  "first_name" : "John",\r
+  "middle_name" : "A",\r
+  "last_name" : "ggg",\r
+  "date_of_birth" : "01/01/2000"\r
+}</con:request>
+      <con:originalUri>https://thetestingworldapi.com/api/studentsDetails/</con:originalUri>
+      <con:credentials>
+        <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+        <con:authType>No Authorization</con:authType>
+      </con:credentials>
+      <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+      <con:parameters>
+        <con:entry key="id" value="10888040"/>
+      </con:parameters>
+      <con:environmentSpec>
+        <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+          <con:authProfile>Inherit From Parent</con:authProfile>
+        </con:entry>
+        <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+          <con:authProfile>Inherit From Parent</con:authProfile>
+        </con:entry>
+      </con:environmentSpec>
+    </con:request>
+    <con:environmentSpec>
+      <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+        <con:authProfile>Inherit From Parent</con:authProfile>
+      </con:entry>
+      <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+        <con:authProfile>Inherit From Parent</con:authProfile>
+      </con:entry>
+    </con:environmentSpec>
+  </con:method>
+  <con:environmentSpec>
+    <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+      <con:authProfile>Inherit From Parent</con:authProfile>
+    </con:entry>
+    <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+      <con:authProfile>Inherit From Parent</con:authProfile>
+    </con:entry>
+  </con:environmentSpec>
+</con:resource>

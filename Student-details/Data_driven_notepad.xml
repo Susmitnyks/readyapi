@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:testCase xmlns:con="http://eviware.com/soapui/config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="c89ef5db-a9d8-460d-a6fe-0298ef65a9a9" discardOkResults="false" failOnError="false" failTestCaseOnErrors="true" keepSession="false" name="Data_driven_notepad" searchProperties="true" timeout="0">
+  <con:settings>
+    <con:setting id="c89ef5db-a9d8-460d-a6fe-0298ef65a9a9fileName">Data_driven_notepad</con:setting>
+  </con:settings>
+  <con:testStep type="datasource" name="FetchDataFromNotepad" id="8f10e4d8-02ba-44f3-96e4-f7f96300c4d2">
+    <con:settings>
+      <con:setting id="com.eviware.soapui.impl.wsdl.teststeps.datasource.DataSourceContainer@prepared-properties">&lt;xml-fragment/></con:setting>
+    </con:settings>
+    <con:config xsi:type="con:DataSourceStep">
+      <con:dataSource type="File">
+        <con:configuration>
+          <fileName>C:/Users/HP/Desktop/ReadyAPI/testnotepad.txt</fileName>
+          <separator>,</separator>
+          <trim>true</trim>
+          <charset>UTF-8</charset>
+          <quotedValues>false</quotedValues>
+        </con:configuration>
+      </con:dataSource>
+      <con:shared>true</con:shared>
+      <con:restartShared>true</con:restartShared>
+      <con:property>fname</con:property>
+      <con:property>mname</con:property>
+      <con:property>lname</con:property>
+      <con:property>DOB</con:property>
+      <con:restartOnRun>true</con:restartOnRun>
+      <con:stopDatasourceExhausted>false</con:stopDatasourceExhausted>
+    </con:config>
+  </con:testStep>
+  <con:testStep type="restrequest" name="add_student" id="555c4eaf-4360-4097-aae4-613c2d2f4a12">
+    <con:settings/>
+    <con:config service="studentsDetails API - thetestingworldapi.com" methodName="POST-api-studentsDetails" resourcePath="/api/studentsDetails" xsi:type="con:RestRequestStep">
+      <con:restRequest name="add_student" id="fc3ec587-830e-4bf2-856c-f26261bb8bca" mediaType="application/json" postQueryString="false">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint xsi:nil="true"/>
+        <con:request>{
+  "first_name" : "${FetchDataFromNotepad#fname}",
+  "middle_name" : "${FetchDataFromNotepad#mname}",
+  "last_name" : "${FetchDataFromNotepad#lname}",
+  "date_of_birth" : "${FetchDataFromNotepad#DOB}"
+}</con:request>
+        <con:originalUri>https://thetestingworldapi.com/api/studentsDetails</con:originalUri>
+        <con:credentials>
+          <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:parameters/>
+        <con:environmentSpec>
+          <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+            <con:authProfile>Inherit From Parent</con:authProfile>
+          </con:entry>
+          <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+            <con:authProfile>Inherit From Parent</con:authProfile>
+          </con:entry>
+        </con:environmentSpec>
+      </con:restRequest>
+    </con:config>
+  </con:testStep>
+  <con:testStep type="datasourceloop" name="Data Source Loop" id="5e553be5-dacf-473b-a39e-46c0998a53f2">
+    <con:settings/>
+    <con:config>
+      <dataSourceStep>FetchDataFromNotepad</dataSourceStep>
+      <targetStep>add_student</targetStep>
+      <discardResults>true</discardResults>
+    </con:config>
+  </con:testStep>
+  <con:properties/>
+  <con:reportParameters/>
+  <con:environmentSpec>
+    <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+      <con:authProfile>Inherit From Parent</con:authProfile>
+    </con:entry>
+    <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+      <con:authProfile>Inherit From Parent</con:authProfile>
+    </con:entry>
+  </con:environmentSpec>
+</con:testCase>

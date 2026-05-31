@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:testCase xmlns:con="http://eviware.com/soapui/config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="29d8c6bc-17b3-40cf-b41e-be23c10ae24b" discardOkResults="false" failOnError="false" failTestCaseOnErrors="true" keepSession="false" name="Data_driven_grid" searchProperties="true" timeout="0">
+  <con:settings>
+    <con:setting id="29d8c6bc-17b3-40cf-b41e-be23c10ae24bfileName">Data_driven_grid</con:setting>
+  </con:settings>
+  <con:testStep type="datasource" name="FetchDataFromGrid" id="0dd7d194-c152-40d8-b769-6adc873665da">
+    <con:settings>
+      <con:setting id="com.eviware.soapui.impl.wsdl.teststeps.datasource.DataSourceContainer@prepared-properties">&lt;xml-fragment/></con:setting>
+    </con:settings>
+    <con:config xsi:type="con:DataSourceStep">
+      <con:dataSource type="Grid">
+        <con:configuration>
+          <check><![CDATA[<xml-fragment><con:entry xmlns:con="http://eviware.com/soapui/config">true</con:entry><con:entry xmlns:con="http://eviware.com/soapui/config">true</con:entry></xml-fragment>]]></check>
+          <row><![CDATA[<xml-fragment><con:entry xmlns:con="http://eviware.com/soapui/config">susmit</con:entry><con:entry xmlns:con="http://eviware.com/soapui/config">s</con:entry><con:entry xmlns:con="http://eviware.com/soapui/config">amne</con:entry><con:entry xmlns:con="http://eviware.com/soapui/config">11/07/2000</con:entry><con:entry xmlns:con="http://eviware.com/soapui/config"/></xml-fragment>]]></row>
+          <row><![CDATA[<xml-fragment><con:entry xmlns:con="http://eviware.com/soapui/config">ajay</con:entry><con:entry xmlns:con="http://eviware.com/soapui/config">k</con:entry><con:entry xmlns:con="http://eviware.com/soapui/config">verma</con:entry><con:entry xmlns:con="http://eviware.com/soapui/config">12/12/2000</con:entry><con:entry xmlns:con="http://eviware.com/soapui/config"/></xml-fragment>]]></row>
+          <recognizeAsPlainText>true</recognizeAsPlainText>
+        </con:configuration>
+      </con:dataSource>
+      <con:shared>true</con:shared>
+      <con:restartShared>true</con:restartShared>
+      <con:property>Fname</con:property>
+      <con:property>Mname</con:property>
+      <con:property>Lname</con:property>
+      <con:property>DOB</con:property>
+      <con:completeLastOperation>true</con:completeLastOperation>
+      <con:restartOnRun>true</con:restartOnRun>
+      <con:stopDatasourceExhausted>false</con:stopDatasourceExhausted>
+    </con:config>
+  </con:testStep>
+  <con:testStep type="restrequest" name="Add_student" id="136d7189-0017-468c-b636-c0def4637494">
+    <con:settings/>
+    <con:config service="studentsDetails API - thetestingworldapi.com" methodName="POST-api-studentsDetails" resourcePath="/api/studentsDetails" xsi:type="con:RestRequestStep">
+      <con:restRequest name="Add_student" id="6bfa9392-15f8-48e9-98be-40ba0e437ae9" mediaType="application/json" postQueryString="false">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint xsi:nil="true"/>
+        <con:request>{
+  "first_name" : "${FetchDataFromGrid#Fname}",
+  "middle_name" : "${FetchDataFromGrid#Mname}",
+  "last_name" : "${FetchDataFromGrid#Lname}",
+  "date_of_birth" : "${FetchDataFromGrid#DOB}"
+}</con:request>
+        <con:originalUri>https://thetestingworldapi.com/api/studentsDetails</con:originalUri>
+        <con:credentials>
+          <con:selectedAuthProfile>No Authorization</con:selectedAuthProfile>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:parameters/>
+        <con:environmentSpec>
+          <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+            <con:authProfile>Inherit From Parent</con:authProfile>
+          </con:entry>
+          <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+            <con:authProfile>Inherit From Parent</con:authProfile>
+          </con:entry>
+        </con:environmentSpec>
+      </con:restRequest>
+    </con:config>
+  </con:testStep>
+  <con:testStep type="datasourceloop" name="Data Source Loop" id="7f743caa-6f2e-4fa6-ad51-8625aa1ba773">
+    <con:settings/>
+    <con:config>
+      <dataSourceStep>FetchDataFromGrid</dataSourceStep>
+      <targetStep>Add_student</targetStep>
+      <discardResults>true</discardResults>
+    </con:config>
+  </con:testStep>
+  <con:properties/>
+  <con:reportParameters/>
+  <con:environmentSpec>
+    <con:entry environmentId="970afb88-1a4e-40e8-bb3f-eb4461d4aab1">
+      <con:authProfile>Inherit From Parent</con:authProfile>
+    </con:entry>
+    <con:entry environmentId="6959e535-244d-4bc5-a55f-21bac5f1015b">
+      <con:authProfile>Inherit From Parent</con:authProfile>
+    </con:entry>
+  </con:environmentSpec>
+</con:testCase>
