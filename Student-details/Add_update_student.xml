@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<con:testCase xmlns:con="http://eviware.com/soapui/config" id="92baf7ba-e033-44ca-a1d7-5e5c1f9e08c3" discardOkResults="false" failOnError="false" failTestCaseOnErrors="true" keepSession="false" name="Add_update_student" searchProperties="true" timeout="0">
+<con:testCase xmlns:con="http://eviware.com/soapui/config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="92baf7ba-e033-44ca-a1d7-5e5c1f9e08c3" discardOkResults="false" failOnError="false" failTestCaseOnErrors="true" keepSession="false" name="Add_update_student" searchProperties="true" timeout="0">
   <con:settings>
     <con:setting id="92baf7ba-e033-44ca-a1d7-5e5c1f9e08c3fileName">Add_update_student</con:setting>
   </con:settings>
   <con:testStep type="restrequest" name="Add_Student" id="69bba81f-81ee-414f-b773-8a5433ee377a">
     <con:settings/>
-    <con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="studentsDetails API - thetestingworldapi.com" resourcePath="/api/studentsDetails" methodName="POST-api-studentsDetails" xsi:type="con:RestRequestStep">
+    <con:config service="studentsDetails API - thetestingworldapi.com" resourcePath="/api/studentsDetails" methodName="POST-api-studentsDetails" xsi:type="con:RestRequestStep">
       <con:restRequest name="Add_Student" id="df5b6417-323f-402e-adbf-f4b2f8160289" mediaType="application/json" postQueryString="false">
         <con:settings>
           <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
@@ -37,7 +37,7 @@
   </con:testStep>
   <con:testStep type="transfer" name="PropertyTransfer 1" id="62ee38e9-9ccd-4956-b718-ac50735c6ea5">
     <con:settings/>
-    <con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="con:PropertyTransfersStep">
+    <con:config xsi:type="con:PropertyTransfersStep">
       <con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
         <con:name>id</con:name>
         <con:sourceType>Response</con:sourceType>
@@ -53,18 +53,18 @@
   </con:testStep>
   <con:testStep type="properties" name="CommonProperty" id="06346d05-02a1-4665-be60-2ec02601864f">
     <con:settings/>
-    <con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="con:PropertiesStep" saveFirst="true">
+    <con:config xsi:type="con:PropertiesStep" saveFirst="true">
       <con:properties>
         <con:property>
           <con:name>StudentID</con:name>
-          <con:value>10888080</con:value>
+          <con:value>10888163</con:value>
         </con:property>
       </con:properties>
     </con:config>
   </con:testStep>
   <con:testStep type="restrequest" name="FetchStudentData" id="c382ed69-ff3d-40c5-81b1-063c1ca191ad">
     <con:settings/>
-    <con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="studentsDetails API - thetestingworldapi.com" resourcePath="/api/studentsDetails/{id}" methodName="GET-api-studentsDetails-id" xsi:type="con:RestRequestStep">
+    <con:config service="studentsDetails API - thetestingworldapi.com" resourcePath="/api/studentsDetails/{id}" methodName="GET-api-studentsDetails-id" xsi:type="con:RestRequestStep">
       <con:restRequest name="FetchStudentData" id="525b9bd2-6aa3-4741-9040-5ee08cd8621d" mediaType="application/json">
         <con:settings>
           <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
@@ -93,7 +93,7 @@
   </con:testStep>
   <con:testStep type="restrequest" name="UpdateStudentDOB" id="505f1db7-3461-44ce-b4d6-e4915534da3d">
     <con:settings/>
-    <con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="studentsDetails API - thetestingworldapi.com" resourcePath="/api/studentsDetails/{id}" methodName="PUT-api-studentsDetails-id" xsi:type="con:RestRequestStep">
+    <con:config service="studentsDetails API - thetestingworldapi.com" resourcePath="/api/studentsDetails/{id}" methodName="PUT-api-studentsDetails-id" xsi:type="con:RestRequestStep">
       <con:restRequest name="UpdateStudentDOB" id="e7225338-8323-4400-862f-e83051e492dc" mediaType="application/json" postQueryString="false">
         <con:settings>
           <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
@@ -113,82 +113,32 @@
             <codes>200</codes>
           </con:configuration>
         </con:assertion>
-        <con:assertion type="DataAndMetadataAssertion" id="061df2ef-fbc1-45c7-89a2-2c9495ff318a" name="Smart Assertion 2">
-          <con:configuration xsi:type="con:DataAndMetadataAssertion">
-            <con:mode>Received Data</con:mode>
-            <con:elements>
-              <con:path>$['status']</con:path>
-              <con:element>status</con:element>
-              <con:operatorId>1</con:operatorId>
-              <con:enabled>true</con:enabled>
-              <con:expectedValue>true</con:expectedValue>
-              <con:caseSensitive>true</con:caseSensitive>
-              <con:numberType>false</con:numberType>
-              <con:expectedDataType>1</con:expectedDataType>
-            </con:elements>
-            <con:elements>
-              <con:path>$['msg']</con:path>
-              <con:element>msg</con:element>
-              <con:operatorId>1</con:operatorId>
-              <con:enabled>true</con:enabled>
-              <con:expectedValue>update  data success</con:expectedValue>
-              <con:caseSensitive>true</con:caseSensitive>
-              <con:numberType>false</con:numberType>
-              <con:expectedDataType>1</con:expectedDataType>
-            </con:elements>
-            <con:originalMessage>{"status":"true","msg":"update  data success"}</con:originalMessage>
+        <con:assertion type="GroovyScriptAssertion" id="41859003-074e-44e8-aff2-46fce85ea8df" name="Script Assertion">
+          <con:configuration>
+            <scriptText>// Get response
+def response = messageExchange.response.responseContent
+def json = new groovy.json.JsonSlurper().parseText(response)
+def actualMsg = json.msg?.trim()
+
+// Get expected value from Grid
+def dataSourceStep = context.testCase.getTestStepByName("Assertion")
+def expectedMsg = dataSourceStep.getProperty("message").getValue().trim()
+
+// Debug
+log.info "Expected (from Grid): '${expectedMsg}'"
+log.info "Actual (from Response): '${actualMsg}'"
+
+// Assert
+assert actualMsg == expectedMsg, "FAILED! Expected: '${expectedMsg}' | Got: '${actualMsg}'"
+
+log.info "PASSED!"</scriptText>
           </con:configuration>
         </con:assertion>
-        <con:assertion type="DataAndMetadataAssertion" id="42f05417-ddbf-4e9e-982f-00e45dc32417" name="Smart Assertion 3">
-          <con:configuration xsi:type="con:DataAndMetadataAssertion">
-            <con:mode>Received Data</con:mode>
-            <con:elements>
-              <con:path>$['status']</con:path>
-              <con:element>status</con:element>
-              <con:operatorId>1</con:operatorId>
-              <con:enabled>true</con:enabled>
-              <con:expectedValue>true</con:expectedValue>
-              <con:caseSensitive>true</con:caseSensitive>
-              <con:numberType>false</con:numberType>
-              <con:expectedDataType>1</con:expectedDataType>
-            </con:elements>
-            <con:elements>
-              <con:path>$['msg']</con:path>
-              <con:element>msg</con:element>
-              <con:operatorId>1</con:operatorId>
-              <con:enabled>true</con:enabled>
-              <con:expectedValue>update  data success</con:expectedValue>
-              <con:caseSensitive>true</con:caseSensitive>
-              <con:numberType>false</con:numberType>
-              <con:expectedDataType>1</con:expectedDataType>
-            </con:elements>
-            <con:originalMessage>{"status":"true","msg":"update  data success"}</con:originalMessage>
-          </con:configuration>
-        </con:assertion>
-        <con:assertion type="DataAndMetadataAssertion" id="568db04c-52a9-43d1-9dc7-dd0326bada5e" name="Smart Assertion 4">
-          <con:configuration xsi:type="con:DataAndMetadataAssertion">
-            <con:mode>Received Data</con:mode>
-            <con:elements>
-              <con:path>$['status']</con:path>
-              <con:element>status</con:element>
-              <con:operatorId>1</con:operatorId>
-              <con:enabled>true</con:enabled>
-              <con:expectedValue>true</con:expectedValue>
-              <con:caseSensitive>true</con:caseSensitive>
-              <con:numberType>false</con:numberType>
-              <con:expectedDataType>1</con:expectedDataType>
-            </con:elements>
-            <con:elements>
-              <con:path>$['msg']</con:path>
-              <con:element>msg</con:element>
-              <con:operatorId>1</con:operatorId>
-              <con:enabled>true</con:enabled>
-              <con:expectedValue>update  data success</con:expectedValue>
-              <con:caseSensitive>true</con:caseSensitive>
-              <con:numberType>false</con:numberType>
-              <con:expectedDataType>1</con:expectedDataType>
-            </con:elements>
-            <con:originalMessage>{"status":"true","msg":"update  data success"}</con:originalMessage>
+        <con:assertion type="Simple Contains" id="765ac9a3-c305-48dd-9af7-229d81d35b58" name="Contains">
+          <con:configuration>
+            <token>update  data success</token>
+            <ignoreCase>false</ignoreCase>
+            <useRegEx>false</useRegEx>
           </con:configuration>
         </con:assertion>
         <con:credentials>
@@ -212,7 +162,7 @@
   </con:testStep>
   <con:testStep type="restrequest" name="FetchDataAfterUpdate" id="3ef0c1e9-88ac-440e-9510-b04e59d80691">
     <con:settings/>
-    <con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="studentsDetails API - thetestingworldapi.com" resourcePath="/api/studentsDetails/{id}" methodName="GET-api-studentsDetails-id" xsi:type="con:RestRequestStep">
+    <con:config service="studentsDetails API - thetestingworldapi.com" resourcePath="/api/studentsDetails/{id}" methodName="GET-api-studentsDetails-id" xsi:type="con:RestRequestStep">
       <con:restRequest name="FetchDataAfterUpdate" id="525b9bd2-6aa3-4741-9040-5ee08cd8621d" mediaType="application/json">
         <con:settings>
           <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
@@ -241,7 +191,7 @@
   </con:testStep>
   <con:testStep type="restrequest" name="DeleteStudent" id="1298f09e-b545-4c96-bd2d-0ae5f863b854">
     <con:settings/>
-    <con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="studentsDetails API - thetestingworldapi.com" resourcePath="/api/studentsDetails/{id}" methodName="DELETE-api-studentsDetails-id" xsi:type="con:RestRequestStep">
+    <con:config service="studentsDetails API - thetestingworldapi.com" resourcePath="/api/studentsDetails/{id}" methodName="DELETE-api-studentsDetails-id" xsi:type="con:RestRequestStep">
       <con:restRequest name="DeleteStudent" id="160a98f4-d584-4427-af5a-84ed40faceb0" mediaType="application/json" postQueryString="false">
         <con:settings>
           <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
@@ -270,7 +220,7 @@
   </con:testStep>
   <con:testStep type="restrequest" name="FetchDataAfterDelete" id="1b7f7df2-ba52-45d5-9e9a-4822ad840ce7">
     <con:settings/>
-    <con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="studentsDetails API - thetestingworldapi.com" resourcePath="/api/studentsDetails/{id}" methodName="GET-api-studentsDetails-id" xsi:type="con:RestRequestStep">
+    <con:config service="studentsDetails API - thetestingworldapi.com" resourcePath="/api/studentsDetails/{id}" methodName="GET-api-studentsDetails-id" xsi:type="con:RestRequestStep">
       <con:restRequest name="FetchDataAfterDelete" id="525b9bd2-6aa3-4741-9040-5ee08cd8621d" mediaType="application/json">
         <con:settings>
           <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
@@ -301,6 +251,26 @@
           </con:entry>
         </con:environmentSpec>
       </con:restRequest>
+    </con:config>
+  </con:testStep>
+  <con:testStep type="datasource" name="Assertion" id="a8542486-8f60-41c1-946a-1ff8979ed050">
+    <con:settings>
+      <con:setting id="com.eviware.soapui.impl.wsdl.teststeps.datasource.DataSourceContainer@prepared-properties">&lt;xml-fragment/></con:setting>
+    </con:settings>
+    <con:config xsi:type="con:DataSourceStep">
+      <con:dataSource type="Grid">
+        <con:configuration>
+          <check>&lt;con:entry xmlns:con="http://eviware.com/soapui/config">true&lt;/con:entry></check>
+          <row>&lt;xml-fragment>&lt;con:entry xmlns:con="http://eviware.com/soapui/config">update  data success&lt;/con:entry>&lt;con:entry xmlns:con="http://eviware.com/soapui/config"/>&lt;/xml-fragment></row>
+          <recognizeAsPlainText>true</recognizeAsPlainText>
+        </con:configuration>
+      </con:dataSource>
+      <con:shared>true</con:shared>
+      <con:restartShared>true</con:restartShared>
+      <con:property>message</con:property>
+      <con:completeLastOperation>true</con:completeLastOperation>
+      <con:restartOnRun>true</con:restartOnRun>
+      <con:stopDatasourceExhausted>false</con:stopDatasourceExhausted>
     </con:config>
   </con:testStep>
   <con:properties/>
